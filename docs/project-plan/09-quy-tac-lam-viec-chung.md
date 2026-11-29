@@ -75,6 +75,10 @@ Danh sách đầy đủ kèm schema/contract: `schemas/README.md` trong repo `jo
   | `JOBLENS_CATALOG_WAREHOUSE` | tên warehouse trong Lakekeeper |
   | `JOBLENS_TRINO_USER`, `JOBLENS_TRINO_PASSWORD` | người dùng Trino |
   | `JOBLENS_SEARCH_URL` | dịch vụ tìm kiếm; trống thì app lùi về Trino |
+  | `JOBLENS_MINING_URL` | dịch vụ khai phá; trống thì app lùi về từ điển và đếm kỹ năng trùng |
+  | `JOBLENS_DATABASE_URL` | PostgreSQL của app; trống thì app dùng kho trong bộ nhớ |
+  | `JOBLENS_JWT_SECRET` | khóa ký token của app (để trống trong `.env.example`) |
+  | `JOBLENS_SAMPLE_GOLD_DIR` | thư mục gold mẫu khi app chạy không có Trino |
   | `JOBLENS_ENV` | `local` / `k8s` |
 
 - Repo nào cũng có `.env.example`; mật khẩu/key để trong Kubernetes Secret hoặc `.env` đã gitignore (chi tiết ở quy tắc 8).
