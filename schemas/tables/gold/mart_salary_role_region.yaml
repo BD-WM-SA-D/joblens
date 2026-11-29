@@ -1,7 +1,7 @@
 # Contract bảng – bản gốc ở repo joblens. Định dạng: schemas/tables/_contract.schema.json.
 # Đổi contract: PR vào joblens trước (docs/project-plan/09, quy tắc 1). status: draft = chờ ADR 0001 được duyệt.
 table: gold.mart_salary_role_region
-version: 0.1.1
+version: 0.1.2
 status: draft
 description: Mặt bằng lương theo nhóm nghề, cấp bậc, tỉnh/thành (UC003).
 writer_repo: Big-Data-Storage-and-Processing-joblens
@@ -40,7 +40,7 @@ columns:
 - name: job_count
   type: long
   nullable: false
-  description: Số tin (đếm theo dup_group_id, sau khi tách tin nhiều địa điểm)
+  description: Số tin (đếm theo job_uid, sau khi tách tin nhiều địa điểm; WM bỏ dedup từ 28/11)
 - name: salary_p25_vnd
   type: long
   nullable: true

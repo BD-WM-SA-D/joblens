@@ -1,7 +1,7 @@
 # Contract bảng – bản gốc ở repo joblens. Định dạng: schemas/tables/_contract.schema.json.
 # Đổi contract: PR vào joblens trước (docs/project-plan/09, quy tắc 1). status: draft = chờ ADR 0001 được duyệt.
 table: gold.mart_skill_demand_monthly
-version: 0.1.2
+version: 0.1.3
 status: draft
 description: Nhu cầu kỹ năng theo tháng (UC002).
 writer_repo: Big-Data-Storage-and-Processing-joblens
@@ -40,7 +40,7 @@ columns:
 - name: job_count
   type: long
   nullable: false
-  description: Số tin có kỹ năng, đếm theo dup_group_id
+  description: Số tin có kỹ năng, đếm theo job_uid (WM bỏ dedup từ 28/11 – một việc đăng ở hai trang tính hai lần)
 - name: share
   type: double
   nullable: false

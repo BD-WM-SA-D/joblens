@@ -1,7 +1,7 @@
 # Contract bảng – bản gốc ở repo joblens. Định dạng: schemas/tables/_contract.schema.json.
 # Đổi contract: PR vào joblens trước (docs/project-plan/09, quy tắc 1). status: draft = chờ ADR 0001 được duyệt.
 table: gold.dim_company
-version: 0.1.0
+version: 0.1.1
 status: draft
 description: Danh mục công ty đã gộp giữa các nguồn.
 writer_repo: Big-Data-Storage-and-Processing-joblens
@@ -33,7 +33,7 @@ columns:
 - name: job_count
   type: long
   nullable: false
-  description: Số tin (đếm theo dup_group_id)
+  description: Số tin (đếm theo job_uid; WM bỏ dedup từ 28/11)
 - name: review_count
   type: long
   nullable: false
