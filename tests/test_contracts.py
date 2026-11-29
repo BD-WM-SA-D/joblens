@@ -60,6 +60,17 @@ def test_mining_api_contract():
     assert {"/v1/skills:extract", "/v1/recommend", "/health"} <= set(api["paths"])
 
 
+def test_mining_api_preferences_are_optional():
+    """Trường nguyện vọng thêm ở 0.2.0 không được bắt buộc, để app gọi theo 0.1.0 vẫn chạy."""
+    schemas = yaml.safe_load((ROOT / "schemas" / "api" / "mining.v1.yaml").read_text(encoding="utf-8"))["components"][
+        "schemas"
+    ]
+    req = schemas["RecommendRequest"]
+    assert "preferred_benefits" in req["properties"] and req["required"] == ["skill_ids"]
+    item = schemas["RecommendResponse"]["properties"]["items"]["items"]
+    assert "matched_benefits" in item["properties"] and "matched_benefits" not in item["required"]
+
+
 def test_job_uid():
     assert job_uid("synthetic", "syn-000001") == "862e0278ea284bae21ffed05e1dafedc6baac559"
     assert job_uid("topcv", "1") != job_uid("itviec", "1")
