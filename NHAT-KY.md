@@ -2,6 +2,12 @@
 
 Chỉ ghi sự kiện đáng nhớ: đổi hợp đồng hoặc file cấu hình chung, ghép hệ thống, chốt số liệu, quyết định quan trọng. Việc thường ngày đã có lịch sử git. Mục mới đặt trên cùng, vài dòng là đủ – xem [repo-routing](docs/repo-routing.md), mục Nhật ký.
 
+## 2026-11-29 · Hoang Le
+
+- `templates/env.example` thêm 4 biến của app: `JOBLENS_MINING_URL`, `JOBLENS_DATABASE_URL`, `JOBLENS_JWT_SECRET`, `JOBLENS_SAMPLE_GOLD_DIR` (đều để trống, trống thì app dùng đường lùi local); bảng biến ở docs/09 mục 7 cập nhật theo. Chỉ thêm, không đổi tên hay xóa biến nào.
+- Ảnh hưởng: 3 repo môn cần chạy lại `scripts/sync_templates.py` để `.env.example` có biến mới (chủ yếu PTTKHT dùng) – đã nhắn nhóm: <chưa>.
+- AI: Claude Code – thêm biến vào mẫu, ghi nhật ký; <người kiểm tra> đã kiểm tra
+
 ## 2026-10-12 (2) · Hoang Le
 
 - `job_posting.v1` 1.3.0: thêm `payload.date_posted` (TopCV có `datePosted` trong JSON-LD); `silver.job_postings` 0.2.0 thêm cột `posted_date`; `mart_skill_demand_monthly` tính tháng theo `posted_date`. Ảnh hưởng BD (map cột mới) – đã nhắn nhóm: <chưa>.
