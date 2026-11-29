@@ -2,6 +2,12 @@
 
 Chỉ ghi sự kiện đáng nhớ: đổi hợp đồng hoặc file cấu hình chung, ghép hệ thống, chốt số liệu, quyết định quan trọng. Việc thường ngày đã có lịch sử git. Mục mới đặt trên cùng, vài dòng là đủ – xem [repo-routing](docs/repo-routing.md), mục Nhật ký.
 
+## 2026-11-29 · LTD6205
+
+- Contract gold đếm theo `job_uid` thay cho `dup_group_id` (WM bỏ dedup từ 28/11 – BD issue #5): `mart_skill_demand_monthly` 0.1.3, `mart_salary_role_region` 0.1.2, `dim_company` 0.1.1 – chỉ sửa mô tả cột `job_count`, không đổi tên/xóa cột. `silver.job_dedup` và nhắc `dup_group_id` trong `mining.v1.yaml`, `mart_job_reco_candidates` chưa đổi (chờ PTTKHT xác nhận).
+- Ảnh hưởng: BD (dbt gold bỏ join `silver.job_dedup`), PTTKHT (số tin trên app có thể đếm một việc hai lần) – đã nhắn nhóm: <chưa>.
+- AI: Claude Code – sửa mô tả contract; <người kiểm tra> đã kiểm tra
+
 ## 2026-10-12 (2) · Hoang Le
 
 - `job_posting.v1` 1.3.0: thêm `payload.date_posted` (TopCV có `datePosted` trong JSON-LD); `silver.job_postings` 0.2.0 thêm cột `posted_date`; `mart_skill_demand_monthly` tính tháng theo `posted_date`. Ảnh hưởng BD (map cột mới) – đã nhắn nhóm: <chưa>.
