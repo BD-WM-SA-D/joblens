@@ -105,6 +105,8 @@ airflow-webserver.pid
 /slides/
 /lectures/
 *.pptx
+# Slide do chính nhóm làm để trình bày môn học thì được commit, chỉ ở docs/slides/
+!docs/slides/*.pptx
 
 # --- 6. IDE & hệ điều hành -----------------------------------------
 .idea/

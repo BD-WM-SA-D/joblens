@@ -2,6 +2,12 @@
 
 Chỉ ghi sự kiện đáng nhớ: đổi hợp đồng hoặc file cấu hình chung, ghép hệ thống, chốt số liệu, quyết định quan trọng. Việc thường ngày đã có lịch sử git. Mục mới đặt trên cùng, vài dòng là đủ – xem [repo-routing](docs/repo-routing.md), mục Nhật ký.
 
+## 2026-12-04 · Hoang Le
+
+- `templates/gitignore.template`: vẫn chặn `*.pptx`, nhưng cho phép riêng `docs/slides/*.pptx` – slide do chính nhóm làm để trình bày môn học. Slide bài giảng của giảng viên vẫn bị chặn (`/slides/`, `/lectures/`, `*.pptx` ở mọi chỗ khác).
+- Ảnh hưởng: cả 4 repo sau khi chạy `scripts/sync_templates.py` – đã nhắn nhóm: <chưa>.
+- AI: Claude Code – sửa template; <người kiểm tra> đã kiểm tra
+
 ## 2026-11-29 · LTD6205
 
 - Contract gold đếm theo `job_uid` thay cho `dup_group_id` (WM bỏ dedup từ 28/11 – BD issue #5): `mart_skill_demand_monthly` 0.1.3, `mart_salary_role_region` 0.1.2, `dim_company` 0.1.1 – chỉ sửa mô tả cột `job_count`, không đổi tên/xóa cột. `silver.job_dedup` và nhắc `dup_group_id` trong `mining.v1.yaml`, `mart_job_reco_candidates` chưa đổi (chờ PTTKHT xác nhận).
