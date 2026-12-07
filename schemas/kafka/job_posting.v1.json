@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/BD-WM-SA-D/joblens/schemas/kafka/job_posting.v1.json",
-  "x-version": "1.3.0",
+  "x-version": "1.4.0",
   "title": "job_posting v1",
-  "description": "Message tin tuyển dụng thô trên các topic jobs.raw.<nguồn>.v1 (ví dụ jobs.raw.topcv.v1). Kafka key = source_job_id. Không chứa dữ liệu cá nhân: không có tên/email/SĐT người liên hệ (docs/02, Luật 91/2025/QH15). Bản 1.1.0 thêm raw_html_uri (ADR 0001 D1). Bản 1.2.0 cho phép thiếu url khi source = vietjobs (dataset không có URL). Bản 1.3.0 thêm payload.date_posted (ngày đăng tin trên trang nguồn).",
+  "description": "Message tin tuyển dụng thô trên các topic jobs.raw.<nguồn>.v1 (ví dụ jobs.raw.topcv.v1). Kafka key = source_job_id. Không chứa dữ liệu cá nhân: không có tên/email/SĐT người liên hệ (docs/02, Luật 91/2025/QH15). Bản 1.1.0 thêm raw_html_uri (ADR 0001 D1). Bản 1.2.0 cho phép thiếu url khi source = vietjobs (dataset không có URL). Bản 1.3.0 thêm payload.date_posted (ngày đăng tin trên trang nguồn). Bản 1.4.0 thêm source = tinix (bộ Tinix Vietnamese Job Descriptions, CC BY-NC 4.0 – dữ liệu chính từ 06/12/2026), cũng cho phép thiếu url.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -19,11 +19,12 @@
       "const": "job_posting.v1"
     },
     "source": {
-      "description": "Nguồn dữ liệu. 'vietjobs' dùng khi replay dataset VietJobs; 'synthetic' chỉ dùng cho fixtures/kiểm thử.",
+      "description": "Nguồn dữ liệu. 'vietjobs', 'tinix' dùng khi nạp/replay bộ dữ liệu công khai (VietJobs, Tinix); 'synthetic' chỉ dùng cho fixtures/kiểm thử.",
       "enum": [
         "topcv",
         "itviec",
         "vietjobs",
+        "tinix",
         "synthetic"
       ]
     },
@@ -33,7 +34,7 @@
       "minLength": 1
     },
     "url": {
-      "description": "URL tin trên trang nguồn. Bắt buộc với mọi nguồn trừ vietjobs (dataset không có URL); với vietjobs có thể bỏ hoặc để null.",
+      "description": "URL tin trên trang nguồn. Bắt buộc với mọi nguồn trừ vietjobs và tinix (bộ dữ liệu không có URL); với hai nguồn này có thể bỏ hoặc để null.",
       "type": [
         "string",
         "null"
@@ -178,7 +179,10 @@
   "if": {
     "properties": {
       "source": {
-        "const": "vietjobs"
+        "enum": [
+          "vietjobs",
+          "tinix"
+        ]
       }
     },
     "required": [

@@ -1,0 +1,77 @@
+# Contract bảng – bản gốc ở repo joblens. Định dạng: schemas/tables/_contract.schema.json.
+# Đổi contract: PR vào joblens trước (docs/project-plan/09, quy tắc 1). status: draft = chờ ADR 0001 được duyệt.
+table: gold.mart_skill_demand_yearly
+version: 0.1.0
+status: draft
+description: >-
+  Nhu cầu kỹ năng theo năm × nhóm ngành (UC002 trên Tinix). Tinix chỉ có năm đăng, không có ngày, nên xu hướng đo theo
+  năm. Kèm khoảng tin cậy 95% Wilson của share và Newcombe của chênh lệch so với năm trước, để chỉ gọi là tăng/giảm khi
+  khoảng tin cậy không chứa 0.
+writer_repo: Big-Data-Storage-and-Processing-joblens
+writer_component: dbt model mart_skill_demand_yearly
+readers:
+- PTTKHT-joblens
+- Web-mining-joblens
+used_by:
+- UC002
+- WM6
+write_mode: dbt
+partition_spec:
+- year
+primary_key:
+- year
+- skill_id
+- category_source
+grain: năm × kỹ năng × nhóm ngành
+columns:
+- name: year
+  type: int
+  nullable: false
+  description: Năm đăng tin (Tinix) hoặc năm của first_seen_ts với nguồn khác
+- name: skill_id
+  type: string
+  nullable: false
+  description: gold.dim_skill
+- name: skill_label
+  type: string
+  nullable: false
+  description: Nhãn kỹ năng (để app khỏi join)
+- name: category_source
+  type: string
+  nullable: false
+  description: Nhóm ngành chính của tin (silver.job_postings.category_source); 'ALL' = mọi ngành
+- name: job_count
+  type: long
+  nullable: false
+  description: Số tin có kỹ năng, đếm theo job_uid
+- name: total_jobs
+  type: long
+  nullable: false
+  description: Tổng số tin của năm × ngành (mẫu số của share)
+- name: share
+  type: double
+  nullable: false
+  description: job_count / total_jobs
+  unit: tỉ lệ 0–1
+- name: share_ci_low
+  type: double
+  nullable: false
+  description: Cận dưới khoảng tin cậy 95% Wilson của share
+  unit: tỉ lệ 0–1
+- name: share_ci_high
+  type: double
+  nullable: false
+  description: Cận trên khoảng tin cậy 95% Wilson của share
+  unit: tỉ lệ 0–1
+- name: yoy_change
+  type: double
+  nullable: true
+  description: share năm này − share năm trước; null khi năm trước không có tin
+  unit: điểm phần trăm
+- name: yoy_significant
+  type: boolean
+  nullable: true
+  description: Khoảng tin cậy 95% Newcombe của chênh lệch không chứa 0 và |yoy_change| ≥ 1 điểm phần trăm
+notes:
+- 'Năm chưa trọn (ví dụ 2026 của Tinix) vẫn có dòng; người đọc không kết luận xu hướng trên năm chưa trọn.'
+- 'Bỏ source = synthetic.'

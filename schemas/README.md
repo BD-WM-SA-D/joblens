@@ -16,7 +16,7 @@ Mỗi topic có **đúng một repo ghi** (quy tắc 2).
 
 | Topic | Schema | Key | Repo ghi | Repo đọc |
 |---|---|---|---|---|
-| `jobs.raw.<nguồn>.v1` | [`kafka/job_posting.v1.json`](kafka/job_posting.v1.json) | `source_job_id` | Web-mining-joblens (crawler) | Big-Data (bronze) |
+| `jobs.raw.<nguồn>.v1` | [`kafka/job_posting.v1.json`](kafka/job_posting.v1.json) | `source_job_id` | Web-mining-joblens (crawler, đã gỡ 06/12/2026); Big-Data (replay `vietjobs`, `tinix`) | Big-Data (bronze) |
 | `reviews.raw.<nguồn>.v1` | [`kafka/review.v1.json`](kafka/review.v1.json) | `company_id` | Web-mining-joblens (crawler) | Big-Data (bronze) |
 | `dlq.parse_errors.v1` | [`kafka/parse_error.v1.json`](kafka/parse_error.v1.json) | `source` | Web-mining-joblens (parser) | Big-Data (báo cáo tỉ lệ lỗi) |
 | `events.user.v1` | [`kafka/user_event.v1.json`](kafka/user_event.v1.json) | `user_id` | Big-Data (event-generator) | Big-Data (bronze), Web-mining (RecSys) |

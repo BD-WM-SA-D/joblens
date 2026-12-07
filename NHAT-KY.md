@@ -2,6 +2,12 @@
 
 Chỉ ghi sự kiện đáng nhớ: đổi hợp đồng hoặc file cấu hình chung, ghép hệ thống, chốt số liệu, quyết định quan trọng. Việc thường ngày đã có lịch sử git. Mục mới đặt trên cùng, vài dòng là đủ – xem [repo-routing](docs/repo-routing.md), mục Nhật ký.
 
+## 2026-12-07 · LTD6205
+
+- WM lấy Tinix làm dữ liệu chính, gỡ crawler và image batch (WM PR #9, 06/12). Hợp đồng theo đó: `job_posting.v1` 1.4.0 thêm `source = tinix` (không bắt buộc url); `silver.job_skills` 0.2.0 và `silver.job_benefits` 0.2.0 đổi bên ghi sang BD (Spark job `enrich_jobs` gọi thư viện WM ghim commit – không đổi cột); thêm `gold.mart_skill_demand_yearly`, `gold.mart_benefit_share_yearly` (Tinix chỉ có năm đăng).
+- Ảnh hưởng: WM – `tests/test_env.py` đang kiểm `writer_repo` của `silver.job_skills` là WM, cần sửa khi cập nhật joblens-contracts; PTTKHT – thêm hai bảng gold theo năm để đọc. Đổi bên ghi cần nhóm đồng ý – đã nhắn nhóm: <chưa>.
+- AI: Claude Code – sửa schema, contract, test, nhật ký; <người kiểm tra> đã kiểm tra
+
 ## 2026-11-29 · LTD6205
 
 - Contract gold đếm theo `job_uid` thay cho `dup_group_id` (WM bỏ dedup từ 28/11 – BD issue #5): `mart_skill_demand_monthly` 0.1.3, `mart_salary_role_region` 0.1.2, `dim_company` 0.1.1 – chỉ sửa mô tả cột `job_count`, không đổi tên/xóa cột. `silver.job_dedup` và nhắc `dup_group_id` trong `mining.v1.yaml`, `mart_job_reco_candidates` chưa đổi (chờ PTTKHT xác nhận).
