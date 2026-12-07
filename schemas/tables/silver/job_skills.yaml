@@ -1,11 +1,14 @@
 # Contract bảng – bản gốc ở repo joblens. Định dạng: schemas/tables/_contract.schema.json.
 # Đổi contract: PR vào joblens trước (docs/project-plan/09, quy tắc 1). status: draft = chờ ADR 0001 được duyệt.
 table: silver.job_skills
-version: 0.1.1
+version: 0.2.0
 status: draft
-description: Kỹ năng trích từ tin (WM2), đã chuẩn hóa về ESCO/alias. Do image skill-extractor của WM ghi, Airflow của BD chạy (ADR 0001 D3).
-writer_repo: Web-mining-joblens
-writer_component: image skill-extractor (KubernetesPodOperator)
+description: >-
+  Kỹ năng trích từ tin (WM2), đã chuẩn hóa về ESCO/alias. Từ 0.2.0 (WM bỏ image batch, 06/12/2026): Spark job
+  enrich_jobs của BD ghi, gọi bộ trích bằng từ điển của WM (service.skills.SkillCatalog, ie/resources/skill_alias.csv)
+  ở commit ghi trong extractor_version – BD không sửa luật hay từ điển; đổi bộ trích là việc của WM.
+writer_repo: Big-Data-Storage-and-Processing-joblens
+writer_component: Spark job enrich_jobs (thư viện WM ghim commit)
 readers:
 - Big-Data-Storage-and-Processing-joblens
 - PTTKHT-joblens

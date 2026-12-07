@@ -1,0 +1,53 @@
+# Contract bảng – bản gốc ở repo joblens. Định dạng: schemas/tables/_contract.schema.json.
+# Đổi contract: PR vào joblens trước (docs/project-plan/09, quy tắc 1). status: draft = chờ ADR 0001 được duyệt.
+table: gold.mart_benefit_share_yearly
+version: 0.1.0
+status: draft
+description: >-
+  Tỉ lệ tin hứa hẹn từng nhóm đãi ngộ theo năm × nhóm ngành, từ silver.job_benefits. Trả lời "ngành nào hứa đãi ngộ
+  gì, đổi ra sao theo năm".
+writer_repo: Big-Data-Storage-and-Processing-joblens
+writer_component: dbt model mart_benefit_share_yearly
+readers:
+- PTTKHT-joblens
+- Web-mining-joblens
+used_by:
+- UC012
+- WM2
+write_mode: dbt
+partition_spec:
+- year
+primary_key:
+- year
+- benefit_group
+- category_source
+grain: năm × nhóm đãi ngộ × nhóm ngành
+columns:
+- name: year
+  type: int
+  nullable: false
+  description: Năm đăng tin
+- name: benefit_group
+  type: string
+  nullable: false
+  description: Nhóm đãi ngộ (silver.job_benefits.benefit_group)
+- name: category_source
+  type: string
+  nullable: false
+  description: Nhóm ngành chính của tin; 'ALL' = mọi ngành
+- name: job_count
+  type: long
+  nullable: false
+  description: Số tin có ít nhất một câu thuộc nhóm đãi ngộ
+- name: total_jobs
+  type: long
+  nullable: false
+  description: Tổng số tin của năm × ngành có trường quyền lợi không rỗng
+- name: share
+  type: double
+  nullable: false
+  description: job_count / total_jobs
+  unit: tỉ lệ 0–1
+notes:
+- 'Mẫu số chỉ gồm tin có trường benefits không rỗng: tin không ghi quyền lợi không được tính là "không hứa".'
+- 'Nhóm phuc_loi_khac có precision thấp trên Tinix (WM: 9/20) – app không nên hiển thị nhóm này.'

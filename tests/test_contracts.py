@@ -45,7 +45,7 @@ def test_table_contract(contract_file):
 
 
 def test_load_table_contract_helper():
-    assert load_table_contract("silver.job_skills")["writer_repo"] == "Web-mining-joblens"
+    assert load_table_contract("silver.review_aspects")["writer_repo"] == "Web-mining-joblens"
 
 
 def test_search_api_contract():

@@ -1,14 +1,15 @@
 # Contract bảng – bản gốc ở repo joblens. Định dạng: schemas/tables/_contract.schema.json.
 # Đổi contract: PR vào joblens trước (docs/project-plan/09, quy tắc 1). status: draft = chờ ADR 0001 được duyệt.
 table: silver.job_benefits
-version: 0.1.0
+version: 0.2.0
 status: draft
 description: >-
   Nhóm đãi ngộ nhận diện trong từng câu của tin (trích xuất thông tin của WM, cấp câu, đa nhãn). Mỗi dòng là một nhóm
-  đãi ngộ trong một câu. Do image benefit-extractor của WM ghi, Airflow của BD chạy (ADR 0001 D3). Đọc trường
-  benefits và description của silver.job_postings; không chuẩn hóa lương (việc của BD, ADR 0001 D2).
-writer_repo: Web-mining-joblens
-writer_component: image benefit-extractor (KubernetesPodOperator)
+  đãi ngộ trong một câu. Từ 0.2.0 (WM bỏ image batch, 06/12/2026): Spark job enrich_jobs của BD ghi, gọi luật đãi ngộ
+  của WM (ie.dai_ngo_rules, tách câu như WM) ở commit ghi trong extractor_version – BD không sửa luật. Đọc trường
+  benefits của silver.job_postings; không chuẩn hóa lương (việc của BD, ADR 0001 D2).
+writer_repo: Big-Data-Storage-and-Processing-joblens
+writer_component: Spark job enrich_jobs (thư viện WM ghim commit)
 readers:
 - Big-Data-Storage-and-Processing-joblens
 - PTTKHT-joblens
