@@ -1,12 +1,13 @@
 # Contract bảng – bản gốc ở repo joblens. Định dạng: schemas/tables/_contract.schema.json.
 # Đổi contract: PR vào joblens trước (docs/project-plan/09, quy tắc 1). status: draft = chờ ADR 0001 được duyệt.
 table: gold.mart_skill_demand_yearly
-version: 0.1.0
+version: 0.2.0
 status: draft
 description: >-
   Nhu cầu kỹ năng theo năm × nhóm ngành (UC002 trên Tinix). Tinix chỉ có năm đăng, không có ngày, nên xu hướng đo theo
   năm. Kèm khoảng tin cậy 95% Wilson của share và Newcombe của chênh lệch so với năm trước, để chỉ gọi là tăng/giảm khi
-  khoảng tin cậy không chứa 0.
+  khoảng tin cậy không chứa 0. Từ 0.2.0: chỉ đếm tin đại diện của silver.job_dedup (job_uid = dup_group_id), cùng
+  cách bỏ trùng với báo cáo WM – tin thiếu dòng job_dedup coi là đại diện.
 writer_repo: Big-Data-Storage-and-Processing-joblens
 writer_component: dbt model mart_skill_demand_yearly
 readers:

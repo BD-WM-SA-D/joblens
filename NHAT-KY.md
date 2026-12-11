@@ -2,6 +2,13 @@
 
 Chỉ ghi sự kiện đáng nhớ: đổi hợp đồng hoặc file cấu hình chung, ghép hệ thống, chốt số liệu, quyết định quan trọng. Việc thường ngày đã có lịch sử git. Mục mới đặt trên cùng, vài dòng là đủ – xem [repo-routing](docs/repo-routing.md), mục Nhật ký.
 
+## 2026-12-11 · LTD6205
+
+- `silver.job_dedup` 0.2.0: đổi bên ghi sang BD – Spark job `dedup_jobs` áp đúng luật bỏ trùng của WM (`tinix/clean.py` bước 2–3: trùng y hệt tiêu đề + công ty + mô tả; trùng mẫu mô tả + yêu cầu, giữ tin năm mới nhất) bằng hàm `nfc`/`low` của WM ở commit ghim; chỉ áp cho `source = tinix`. Không đổi tên/xóa cột. `gold.mart_skill_demand_yearly`, `gold.mart_benefit_share_yearly` 0.2.0: chỉ đếm tin đại diện (`job_uid = dup_group_id`) để số khớp báo cáo WM (606.878 → ~452 nghìn tin).
+- Sửa `schemas/README.md`, docs/09 quy tắc 2, mẫu AGENTS (big-data, web-mining) cho đúng bên ghi `job_skills`, `job_benefits`, `job_dedup` từ 0.2.0.
+- Ảnh hưởng: WM – luật bỏ trùng nay chạy ở BD, đổi luật thì báo BD đổi `WM_LIB_REF`; PTTKHT – đọc `dup_group_id` để không đếm trùng. Đổi bên ghi cần nhóm đồng ý – đã nhắn nhóm: <chưa>.
+- AI: Claude Code – sửa contract, tài liệu, nhật ký; <người kiểm tra> đã kiểm tra
+
 ## 2026-12-07 · LTD6205
 
 - WM lấy Tinix làm dữ liệu chính, gỡ crawler và image batch (WM PR #9, 06/12). Hợp đồng theo đó: `job_posting.v1` 1.4.0 thêm `source = tinix` (không bắt buộc url); `silver.job_skills` 0.2.0 và `silver.job_benefits` 0.2.0 đổi bên ghi sang BD (Spark job `enrich_jobs` gọi thư viện WM ghim commit – không đổi cột); thêm `gold.mart_skill_demand_yearly`, `gold.mart_benefit_share_yearly` (Tinix chỉ có năm đăng).

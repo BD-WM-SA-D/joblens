@@ -20,7 +20,8 @@
 | Topic `jobs.raw.*`, `reviews.raw.*`, `dlq.parse_errors.v1` | mining (crawler) | platform |
 | `events.user.v1` | platform (event-generator) | mining |
 | `bronze.*`, `silver.job_postings*` | platform | mining, app |
-| `silver.job_skills`, `silver.job_dedup`, `silver.review_aspects`, `silver.reco_scores` | mining (image mô hình, do Airflow của platform chạy) | platform, app |
+| `silver.job_skills`, `silver.job_benefits`, `silver.job_dedup` | platform (Spark gọi thư viện/luật của mining ở commit ghim – từ 12/2026, WM lấy Tinix làm dữ liệu chính) | mining, app |
+| `silver.review_aspects`, `silver.reco_scores` | mining (image mô hình, do Airflow của platform chạy) | platform, app |
 | Topic `app.alert_subscriptions.v1` | app | platform |
 | Topic `alerts.job_match.v1` | platform (job streaming) | app |
 | Gold (dbt) | platform | app, mining |
