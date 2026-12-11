@@ -1,11 +1,16 @@
 # Contract bảng – bản gốc ở repo joblens. Định dạng: schemas/tables/_contract.schema.json.
 # Đổi contract: PR vào joblens trước (docs/project-plan/09, quy tắc 1). status: draft = chờ ADR 0001 được duyệt.
 table: silver.job_dedup
-version: 0.1.1
+version: 0.2.0
 status: draft
-description: Nhóm tin trùng (WM1). Mỗi job_uid thuộc đúng một dup_group_id; tin không trùng thì dup_group_id = job_uid của chính nó.
-writer_repo: Web-mining-joblens
-writer_component: image job-dedup (KubernetesPodOperator)
+description: >-
+  Nhóm tin trùng (WM1). Mỗi job_uid thuộc đúng một dup_group_id; tin không trùng thì dup_group_id = job_uid của chính
+  nó. Từ 0.2.0 (WM lấy Tinix làm dữ liệu chính, không còn image job-dedup): Spark job dedup_jobs của BD ghi, áp đúng
+  luật bỏ trùng của WM trong tinix/clean.py (bước 2 trùng y hệt tiêu đề + công ty + mô tả; bước 3 trùng mẫu mô tả +
+  yêu cầu khi mô tả ≥ 100 ký tự, đại diện là tin năm mới nhất), dùng hàm chuẩn hóa nfc/low của WM ở commit ghi trong
+  dedup_version – BD không tự đặt luật; đổi luật là việc của WM. Chỉ áp cho source = tinix; nguồn khác mỗi tin một nhóm.
+writer_repo: Big-Data-Storage-and-Processing-joblens
+writer_component: Spark job dedup_jobs (luật tinix/clean.py của WM ghim commit)
 readers:
 - Big-Data-Storage-and-Processing-joblens
 - PTTKHT-joblens
@@ -29,15 +34,16 @@ columns:
 - name: dup_group_id
   type: string
   nullable: false
-  description: job_uid đại diện của nhóm (tin xuất hiện sớm nhất)
+  description: job_uid đại diện của nhóm – với Tinix là tin WM giữ lại (trùng y hệt giữ tin source_job_id nhỏ nhất,
+    trùng mẫu giữ tin năm mới nhất)
 - name: score
   type: double
   nullable: true
-  description: Độ giống với đại diện (Jaccard ước lượng); null với đại diện
+  description: Độ giống với đại diện; luật Tinix so khớp chính xác nên luôn 1.0; null với đại diện
 - name: dedup_version
   type: string
   nullable: false
-  description: Version thuật toán/image
+  description: Version luật, ví dụ wm-tinix-clean@<commit WM 7 ký tự>
 - name: run_id
   type: string
   nullable: false

@@ -1,11 +1,12 @@
 # Contract bảng – bản gốc ở repo joblens. Định dạng: schemas/tables/_contract.schema.json.
 # Đổi contract: PR vào joblens trước (docs/project-plan/09, quy tắc 1). status: draft = chờ ADR 0001 được duyệt.
 table: gold.mart_benefit_share_yearly
-version: 0.1.0
+version: 0.2.0
 status: draft
 description: >-
   Tỉ lệ tin hứa hẹn từng nhóm đãi ngộ theo năm × nhóm ngành, từ silver.job_benefits. Trả lời "ngành nào hứa đãi ngộ
-  gì, đổi ra sao theo năm".
+  gì, đổi ra sao theo năm". Từ 0.2.0: chỉ đếm tin đại diện của silver.job_dedup (job_uid = dup_group_id); tin thiếu
+  dòng job_dedup coi là đại diện.
 writer_repo: Big-Data-Storage-and-Processing-joblens
 writer_component: dbt model mart_benefit_share_yearly
 readers:
