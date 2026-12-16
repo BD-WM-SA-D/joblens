@@ -12,6 +12,7 @@
 | Apache Airflow | 3.3.x | Helm chart chính thức |
 | Trino | 483 | Iceberg connector |
 | Prometheus (chart prometheus-community/prometheus) | 3.17.0 (chart 31.2.0) | Repo Big Data: cảnh báo OOMKilled/khởi động lại/RAM thấp; kèm kube-state-metrics, node-exporter; không cài Alertmanager ở máy dev |
+| GraphFrames (`graphframes-spark4_2.13` + `graphframes-py`) | 0.11.0 | Repo Big Data: `graph_provinces.py`. Bản đầu tiên build với Spark 4.1; 0.12.x thêm phụ thuộc datasketches |
 | Lakekeeper (Iceberg REST catalog) | 0.12+ | Phương án thay thế: Apache Polaris 1.4, Nessie |
 | SeaweedFS (S3) | bản ổn định mới nhất – `<chốt khi dựng>` | Thay MinIO Community (đã vào chế độ bảo trì) |
 | PostgreSQL | 16 hoặc 17 – `<chốt khi dựng>` | Metadata cho Airflow, Lakekeeper |
@@ -24,3 +25,4 @@
 |---|---|---|
 | 2026-10-02 | Khởi tạo theo đề xuất trong tài liệu kế hoạch | – |
 | 2026-12-11 | Thêm Prometheus 3.17.0 (chart 31.2.0) cho giám sát của repo Big Data | `<PR>` |
+| 2026-12-16 | Thêm GraphFrames 0.11.0 cho kỹ năng Spark nhóm 6 của repo Big Data | `<PR>` |
