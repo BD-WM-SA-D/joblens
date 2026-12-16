@@ -24,5 +24,5 @@
 | Ngày | Thay đổi | PR |
 |---|---|---|
 | 2026-10-02 | Khởi tạo theo đề xuất trong tài liệu kế hoạch | – |
-| 2026-12-11 | Thêm Prometheus 3.17.0 (chart 31.2.0) cho giám sát của repo Big Data | `<PR>` |
-| 2026-12-16 | Thêm GraphFrames 0.11.0 cho kỹ năng Spark nhóm 6 của repo Big Data | `<PR>` |
+| 2026-12-11 | Thêm Prometheus 3.17.0 (chart 31.2.0) cho giám sát của repo Big Data | #9 |
+| 2026-12-16 | Thêm GraphFrames 0.11.0 cho kỹ năng Spark nhóm 6 của repo Big Data | #10 |
